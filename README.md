@@ -2,8 +2,11 @@
 A simple customizable enclosure for my small ESP projects.
 Written in openscad, more to come.
 
-I use it for Bluethooth (BLE) to Home Assistant gateways/proxis with ESPHome.
-Currently working on using OpenMQTTgateway to support the RF modules.
+I use it for
+- Bluethooth Proxies (BLE) to Home Assistant
+- Solutions with ESPHome.
+- OpenMQTTgateway to support the RF modules.
+- Esp32_nat_router (github.com/martin-ger/esp32_nat_router)
 
 #Examples
 
@@ -38,21 +41,29 @@ You can choose that it uses screws (2mm self tabbing) or just holds the lid by p
 RF modules can be selected (two of each with own placing).
 Flavours of the ESP Mini D1 module can be selected.
 
+# Supported Devices
+- MiniD1 (ESP8266)
+- MiniD1_ESP32
+- ESP32-S2 Mini
+- ESP32-C3 Mini (untested)
+- ESP32-C3 Supermini (comming soon)
+- ESP32-S3 Supermini (comming soon) There seem to exist several flavours with different lengths.
+
 ## Warning
 There might be combinations of parameters that do not fit together.
 
 # Source files
-- D1MiniEnclusure.scad
-  The box creator, includes the other scad files.
-- RfModules.scad
-    Defines sizes and models for rf modules like RMF69, CC1101
-- EspModules.json
-    Defines sizes and models for flavours of Mini D1 (Esp8866, Esp32, ..)
-- Makefile
-    The control file for make (I use gmake, others not tested).
-- svn_rev.scad
-    Contains the subversion revision and is automatically created by the Makefile and SubWCRev (subwcrev).
-    The revision string gets printed inside the enclosure.
+    - D1MiniEnclusure.scad
+        The box creator, includes the other scad files.
+    - RfModules.scad
+        Defines sizes and models for rf modules like RMF69, CC1101
+    - EspModules.json
+        Defines sizes and models for flavours of Mini D1 (Esp8866, Esp32, ..)
+    - Makefile
+        The control file for make (I use gmake, others not tested).
+    - svn_rev.scad
+        Contains the subversion revision and is automatically created by the Makefile and SubWCRev (subwcrev).
+        The revision string gets printed inside the enclosure.
 
  # Rebuild
     On Linux open a shell in the source directory, then type make and wait.
